@@ -1,0 +1,9 @@
+# Habilitar rewrite engine
+RewriteEngine On
+
+# Permitir acceso directo a archivos estáticos en dist/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirigir todo lo demás a index.php
+RewriteRule ^(.*)$ index.php [QSA,L]

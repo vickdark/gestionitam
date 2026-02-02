@@ -1,0 +1,53 @@
+/* FullCalendar Styles */
+@import '../../node_modules/@fullcalendar/core/index.css';
+@import '../../node_modules/@fullcalendar/daygrid/index.css';
+@import '../../node_modules/@fullcalendar/timegrid/index.css';
+@import '../../node_modules/@fullcalendar/list/index.css';
+
+/* Personalizaciones del tema */
+.fc {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.fc-button {
+    background-color: #4f46e5 !important;
+    border-color: #4f46e5 !important;
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+.fc-button:hover {
+    background-color: #4338ca !important;
+    border-color: #4338ca !important;
+}
+
+.fc-button-active {
+    background-color: #3730a3 !important;
+    border-color: #3730a3 !important;
+}
+
+.fc-event {
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.fc-daygrid-day-number {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.fc-col-header-cell-cushion {
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.fc-toolbar-title {
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    color: #0f172a;
+}

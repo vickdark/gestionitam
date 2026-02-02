@@ -1,0 +1,20 @@
+# Carpeta de dependencias
+/vendor
+/node_modules
+
+# Configuración privada
+.env
+.env.local
+.env.*.local
+
+# Assets compilados
+/public/dist/
+
+# Logs y Cache
+/logs
+/cache
+*.log
+
+# IDEs
+.vscode/
+.idea/

@@ -1,0 +1,101 @@
+codigo_inventario,nombre,marca,modelo,serial,categoria,ubicacion,estado,fecha_compra,precio,especificaciones,notas
+TEC001,Laptop Dell,Dell,Latitude 5420,DEL5420X001,Computadores,Oficina Principal,Bueno,2023-01-15,1250.50,"{""RAM"": ""16GB"", ""Disco"": ""512GB SSD"", ""Procesador"": ""i5-1135G7""}","Equipo asignado a gerencia"
+TEC002,Monitor HP,HP,24m,HP24M002,Monitores,Sala de Reuniones,Excelente,2023-02-20,320.75,"{""Tamaño"": ""24 pulgadas"", ""Resolución"": ""1920x1080""}",null
+TEC003,Proyector Epson,Epson,EB-X41,EPX41003,Audio y Video,Aula 101,Bueno,2022-11-10,650.00,"{""Lúmenes"": ""3300"", ""Conectividad"": ""HDMI, VGA""}","Para presentaciones"
+TEC004,Impresora Laser,Brother,HL-L2350DW,BRO235004,Impresoras,Oficina Administrativa,Regular,2021-08-05,280.30,"{""Tipo"": ""Láser"", ""Color"": ""Blanco y Negro""}","Requiere mantenimiento anual"
+TEC005,Switch Cisco,Cisco,SG250-08,CIS250005,Redes,Sala de Servidores,Excelente,2023-03-18,450.00,"{""Puertos"": ""8"", ""Velocidad"": ""1Gbps""}",null
+TEC006,Tablet Samsung,Samsung,Galaxy Tab S7,SAMTAB006,Tablets,Oficina Principal,Bueno,2022-12-12,550.80,"{""Pantalla"": ""11 pulgadas"", ""Almacenamiento"": ""128GB""}","Para visitas técnicas"
+TEC007,PC de Escritorio,Lenovo,ThinkCentre M70q,LENM70007,Computadores,Oficina Contabilidad,Excelente,2023-05-22,890.25,"{""RAM"": ""8GB"", ""Disco"": ""256GB SSD""}",null
+TEC008,Teclado Mecánico,Logitech,G Pro X,LOGI08008,Periféricos,Oficina Principal,Excelente,2023-06-30,120.00,"{""Tipo"": ""Mecánico"", ""Switch"": ""GX Blue""}",null
+TEC009,Mouse Inalámbrico,Microsoft,Sculpt Comfort,MSFT09009,Periféricos,Sala de Reuniones,Bueno,2022-10-15,45.90,null,null
+TEC010,Router WiFi,TP-Link,Archer AX50,TPLINK010,Redes,Oficina Principal,Excelente,2023-04-11,150.00,"{""Banda"": ""Dual"", ""Velocidad"": ""3Gbps""}",null
+TEC011,Monitor Curvo,Samsung,LC27F591,SAM27011,Monitores,Oficina Diseño,Excelente,2023-07-14,420.75,"{""Curvatura"": ""1800R"", ""Tamaño"": ""27 pulgadas""}",null
+TEC012,Laptop HP,HP,EliteBook 840,HP840012,Computadores,Oficina Ventas,Bueno,2023-01-30,1350.00,"{""RAM"": ""16GB"", ""Disco"": ""1TB SSD""}","Para representante comercial"
+TEC013,Impresora Multifuncional,Epson,WorkForce Pro,EPWFP013,Impresoras,Oficina Principal,Bueno,2022-09-25,380.50,"{""Funciones"": ""Imprimir, Escanear, Copiar""}","Uso compartido"
+TEC014,Proyector BenQ,BenQ,MH535,BNQM14014,Audio y Video,Aula 102,Regular,2021-11-30,520.00,"{""Lúmenes"": ""3600"", ""3D"": ""Sí""}","Lámpara requiere cambio pronto"
+TEC015,NAS Synology,Synology,DS220+,SYN15015,Almacenamiento,Sala de Servidores,Excelente,2023-08-08,650.00,"{""Bahías"": ""2"", ""RAM"": ""2GB""}",null
+TEC016,Tablet Apple,Apple,iPad Air,APPA16016,Tablets,Dirección,Excelente,2023-02-28,750.00,"{""Pantalla"": ""10.9 pulgadas"", ""Chip"": ""M1""}","Para reuniones ejecutivas"
+TEC017,PC Gamer,ASUS,ROG Strix,ASUS17017,Computadores,Sala de Descanso,Bueno,2023-03-15,1850.00,"{""GPU"": ""RTX 3060"", ""RAM"": ""32GB""}","Uso recreativo"
+TEC018,Monitor 4K,Dell,U2720Q,DEL18018,Monitores,Oficina Diseño,Excelente,2023-06-20,680.25,"{""Resolución"": ""3840x2160"", ""Color"": ""99% sRGB""}",null
+TEC019,Switch Managed,Netgear,GS308T,NETG19019,Redes,Sala de Servidores,Excelente,2023-05-10,320.00,"{""Puertos"": ""8"", ""Management"": ""Sí""}",null
+TEC020,Laptop Apple,Apple,MacBook Pro,APP20020,Computadores,Dirección,Excelente,2023-04-05,2450.00,"{""Chip"": ""M2 Pro"", ""RAM"": ""16GB""}","Para desarrollo"
+TEC021,Teclado Ergonómico,Microsoft,Sculpt Ergonomic,MSFT21021,Periféricos,Oficina Principal,Bueno,2022-12-01,95.50,"{""Inalámbrico"": ""Sí"", ""Ergonómico"": ""Sí""}",null
+TEC022,Mouse Gamer,Razer,DeathAdder V2,RAZER022,Periféricos,Sala de Descanso,Excelente,2023-07-22,75.25,"{""DPI"": ""20000"", ""Inalámbrico"": ""No""}",null
+TEC023,Router Mesh,Google,Nest WiFi,GOOG23023,Redes,Oficina Principal,Bueno,2023-01-20,299.00,"{""Nodos"": ""2"", ""Cobertura"": ""3800 sq ft""}",null
+TEC024,Monitor Portable,ASUS,ZenScreen,ASUS24024,Monitores,Oficina Ventas,Excelente,2023-08-30,250.00,"{""Portable"": ""Sí"", ""Tamaño"": ""15.6 pulgadas""}","Para presentaciones externas"
+TEC025,Impresora Etiquetas,Zebra,ZD420,ZEBR25025,Impresoras,Almacén,Bueno,2022-10-05,450.00,"{""Tipo"": ""Térmica"", ""Ancho"": ""4 pulgadas""}","Para etiquetado de productos"
+TEC026,Tablet Lenovo,Lenovo,Tab P11 Plus,LEN26026,Tablets,Oficina Recursos Humanos,Bueno,2023-03-28,320.00,"{""Pantalla"": ""11 pulgadas"", ""Lápiz"": ""Incluido""}",null
+TEC027,PC All-in-One,HP,Pavilion 24,HP27027,Computadores,Recepción,Excelente,2023-02-15,920.00,"{""Pantalla"": ""23.8 pulgadas"", ""RAM"": ""12GB""}",null
+TEC028,Monitor Gaming,Acer,Nitro XV272U,ACER28028,Monitores,Sala de Descanso,Bueno,2023-06-10,420.00,"{""Refresh Rate"": ""170Hz"", ""Panel"": ""IPS""}",null
+TEC029,Access Point,Ubiquiti,U6 Pro,UBI29029,Redes,Oficina Principal,Excelente,2023-04-25,180.00,"{""WiFi 6"": ""Sí"", ""MU-MIMO"": ""Sí""}",null
+TEC030,Laptop Gaming,MSI,Katana GF66,MSI30030,Computadores,Sala de Descanso,Bueno,2023-05-30,1450.00,"{""GPU"": ""RTX 3050"", ""RAM"": ""16GB""}","Para testing de videojuegos"
+TEC031,Teclado Bluetooth,Apple,Magic Keyboard,APP31031,Periféricos,Dirección,Excelente,2023-03-10,150.00,"{""Batería"": ""Recargable"", ""Layout"": ""US""}",null
+TEC032,Mouse Vertical,Logitech,MX Vertical,LOGI32032,Periféricos,Oficina Principal,Bueno,2023-02-28,99.99,"{""Ergonómico"": ""Sí"", ""Wireless"": ""Sí""}","Para prevenir túnel carpiano"
+TEC033,Switch PoE,TP-Link,TL-SG1008P,TPL33033,Redes,Sala de Servidores,Excelente,2023-07-05,120.00,"{""Puertos PoE"": ""4"", ""Total Puertos"": ""8""}",null
+TEC034,Monitor Ultrawide,LG,34WN750,LG34034,Monitores,Oficina Diseño,Excelente,2023-08-15,650.00,"{""Relación"": ""21:9"", ""Resolución"": ""3440x1440""}",null
+TEC035,Impresora 3D,Creality,Ender 3 V2,CREL35035,Impresoras,Oficina Innovación,Bueno,2023-06-25,280.00,"{""Área"": ""220x220x250mm"", ""Filamento"": ""1.75mm""}","Para prototipado"
+TEC036,Tablet Microsoft,Microsoft,Surface Pro 9,MSFT36036,Tablets,Oficina Ventas,Excelente,2023-04-18,1250.00,"{""Procesador"": ""i5-1235U"", ""RAM"": ""8GB""}","Para demostraciones"
+TEC037,PC Mini,Intel,NUC 13 Pro,INT37037,Computadores,Oficina Principal,Excelente,2023-09-01,850.00,"{""Form Factor"": ""Mini"", ""RAM"": ""16GB""}",null
+TEC038,Monitor Touch,ViewSonic,TD1655,VIEW38038,Monitores,Sala de Reuniones,Excelente,2023-07-30,520.00,"{""Touch"": ""Sí"", ""Lápiz"": ""Incluido""}","Para brainstorming"
+TEC039,Firewall,Sophos,XGS 87,SOPH39039,Redes,Sala de Servidores,Excelente,2023-05-15,1850.00,"{""Threat Protection"": ""Sí"", ""VPN"": ""Sí""}","Seguridad perimetral"
+TEC040,Laptop Convertible,Lenovo,Yoga 9i,LEN40040,Computadores,Oficia Marketing,Bueno,2023-03-22,1650.00,"{""Convertible"": ""Sí"", ""Pantalla"": ""4K OLED""}","Para presentaciones creativas"
+TEC041,Teclado Numeric,Logitech,K845,LOGI41041,Periféricos,Oficina Contabilidad,Excelente,2023-01-10,65.00,"{""Mecánico"": ""Sí"", ""Backlight"": ""Sí""}",null
+TEC042,Mouse Trackball,Kensington,Expert Mouse,KENS42042,Periféricos,Oficina Diseño,Bueno,2022-11-20,110.00,"{""Trackball"": ""Sí"", ""Programable"": ""Sí""}",null
+TEC043,Switch 24 Ports,Cisco,Catalyst 2960,CIS43043,Redes,Sala de Servidores,Excelente,2023-02-28,850.00,"{""Puertos"": ""24"", ""PoE"": ""No""}",null
+TEC044,Monitor Gaming,Samsung,Odyssey G5,SAM44044,Monitores,Sala de Descanso,Bueno,2023-06-05,380.00,"{""Curvatura"": ""1000R"", ""Refresh"": ""144Hz""}",null
+TEC045,Plotter HP,HP,DesignJet T230,HP45045,Impresoras,Oficina Diseño,Excelente,2023-04-30,2200.00,"{""Ancho"": ""24 pulgadas"", ""Color"": ""Sí""}","Para planos arquitectónicos"
+TEC046,Tablet Amazon,Amazon,Fire HD 10,AMAZ46046,Tablets,Recepción,Regular,2022-12-15,150.00,"{""Pantalla"": ""10.1 pulgadas"", ""Almacenamiento"": ""32GB""}","Para registro de visitas"
+TEC047,PC Workstation,Dell,Precision 5860,DEL47047,Computadores,Oficina Diseño,Excelente,2023-07-18,3200.00,"{""CPU"": ""Xeon"", ""GPU"": ""RTX A4000""}","Para renderizado 3D"
+TEC048,Monitor 32",BenQ,EW3270U,BNQ48048,Monitores,Oficina Principal,Bueno,2023-05-20,450.00,"{""Tamaño"": ""32 pulgadas"", ""HDR"": ""Sí""}",null
+TEC049,Access Point Outdoor,Ubiquiti,UAP-AC-M-PRO,UBI49049,Redes,Exterior,Excelente,2023-08-05,180.00,"{""Outdoor"": ""Sí"", ""IP67"": ""Sí""}","Para patio exterior"
+TEC050,Laptop Ultralight,Acer,Swift 3,ACER50050,Computadores,Oficia Ventas,Bueno,2023-04-12,850.00,"{""Peso"": ""1.2kg"", ""Batería"": ""14 horas""}","Para viajes frecuentes"
+TEC051,Teclado Foldable,XGIMI,Portable Keyboard,XGIM51051,Periféricos,Oficia Ventas,Excelente,2023-07-25,80.00,"{""Plegable"": ""Sí"", ""Bluetooth"": ""Sí""}","Para presentaciones móviles"
+TEC052,Mouse Silent,Logitech,M330 Silent Plus,LOGI52052,Periféricos,Sala de Reuniones,Bueno,2023-02-14,35.00,"{""Silencioso"": ""Sí"", ""Wireless"": ""Sí""}",null
+TEC053,Switch 16 Ports,TP-Link,TL-SG1016D,TPL53053,Redes,Sala de Servidores,Excelente,2023-06-15,150.00,"{""Puertos"": ""16"", ""Rackmount"": ""No""}",null
+TEC054,Monitor Curvo Gaming,MSI,Optix MAG342CQR,MSI54054,Monitores,Sala de Descanso,Bueno,2023-08-22,520.00,"{""Curvatura"": ""1500R"", ""Panel"": ""VA""}",null
+TEC055,Impresora Matricial,Epson,LQ-590II,EP55055,Impresoras,Oficina Contabilidad,Regular,2021-12-10,420.00,"{""Impacto"": ""Sí"", ""Formularios Continuos"": ""Sí""}","Para facturas y cheques"
+TEC056,Tablet Kids,Lenovo,Tab M10 Plus,LEN56056,Tablets,Sala de Espera,Bueno,2023-05-05,200.00,"{""Niños"": ""Modo Kids"", ""Cubierta"": ""Robusta""}","Para niños en sala de espera"
+TEC057,PC Silent,Beelink,SEi12,BEE57057,Computadores,Oficina Principal,Bueno,2023-03-05,650.00,"{""Silencioso"": ""Sí"", ""Fanless"": ""Sí""}","Para ambiente silencioso"
+TEC058,Monitor Portátil 17",ASUS,ROG Strix XG17,ASUS58058,Monitores,Oficia Ventas,Excelente,2023-09-10,680.00,"{""Portable"": ""Sí"", ""Refresh"": ""240Hz""}","Para demostraciones gaming"
+TEC059,Firewall Fortinet,FortiGate,60F,FORT59059,Redes,Sala de Servidores,Excelente,2023-07-12,950.00,"{""Threat Protection"": ""Sí"", ""VPN SSL"": ""Sí""}",null
+TEC060,Laptop Rugged,Dell,Latitude 7330 Rugged,DEL60060,Computadores,Almacén,Excelente,2023-06-08,2850.00,"{""Rugged"": ""MIL-STD-810H"", ""IP65"": ""Sí""}","Para ambiente industrial"
+TEC061,Teclado Gaming Steelseries,SteelSeries,Apex Pro,STEEL61061,Periféricos,Sala de Descanso,Excelente,2023-05-25,200.00,"{""Adjustable Actuation"": ""Sí"", ""RGB"": ""Sí""}",null
+TEC062,Mouse Inalámbrico Apple,Apple,Magic Mouse 2,APP62062,Periféricos,Dirección,Excelente,2023-04-20,99.00,"{""Multi-Touch"": ""Sí"", ""Bluetooth"": ""Sí""}",null
+TEC063,Switch 48 Ports,Netgear,GS348,NETG63063,Redes,Sala de Servidores,Excelente,2023-03-30,450.00,"{""Puertos"": ""48"", ""Gigabit"": ""Sí""}",null
+TEC064,Monitor 27" 4K,LG,27UK850-W,LG64064,Monitores,Oficina Diseño,Bueno,2023-07-08,550.00,"{""USB-C"": ""Sí"", ""Color"": ""99% DCI-P3""}",null
+TEC065,Impresora Sublimación,Epson,Ecotank ET-8550,EP65065,Impresoras,Oficina Marketing,Excelente,2023-08-18,650.00,"{""Sublimación"": ""Sí"", ""Tanques de Tinta"": ""Sí""}","Para merchandising"
+TEC066,Tablet Drawing,Wacom,One by Wacom,WACO66066,Tablets,Oficina Diseño,Bueno,2023-02-22,80.00,"{""Lápiz"": ""Sensible a presión"", ""Área"": ""Medium""}","Para dibujo digital"
+TEC067,PC Edición Limitada,Alienware,Aurora R15,ALIEN67067,Computadores,Sala de Descanso,Excelente,2023-09-05,3200.00,"{""Edición"": ""Lunar Light"", ""RGB"": ""AlienFX""}","Para eventos especiales"
+TEC068,Monitor 49" Super Ultrawide,Samsung,Odyssey G9,SAM68068,Monitores,Oficina Principal,Excelente,2023-08-25,1500.00,"{""Curvatura"": ""1000R"", ""Resolución"": ""5120x1440""}","Para multitarea extrema"
+TEC069,Access Point Ceiling,Ubiquiti,U6 In-Wall,UBI69069,Redes,Oficina Principal,Bueno,2023-06-28,180.00,"{""In-Wall"": ""Sí"", ""PoE"": ""Sí""}","Instalación en pared"
+TEC070,Laptop 2-in-1,HP,Spectre x360,HP70070,Computadores,Oficia Marketing,Excelente,2023-05-12,1850.00,"{""Convertible"": ""Sí"", ""OLED"": ""Sí"", ""Pen"": ""Incluido""}","Para diseño gráfico"
+TEC071,Teclado Retro Mechanical,Keychron,K8,KEYC71071,Periféricos,Oficina Principal,Bueno,2023-03-18,120.00,"{""Hot-swappable"": ""Sí"", ""Layout"": ""75%""}",null
+TEC072,Mouse Ergonómico Vertical,Logitech,LIFT,LOGI72072,Periféricos,Oficina Principal,Bueno,2023-07-14,99.00,"{""Vertical"": ""57°"", ""Right/Left"": ""Ambos""}",null
+TEC073,Switch Industrial,Moxa,EDS-208A,MOXA73073,Redes,Planta de Producción,Excelente,2023-08-30,350.00,"{""Industrial"": ""Sí"", ""Temperatura"": ""-40 a 75°C""}","Para ambiente industrial"
+TEC074,Monitor 24" Touch,Acer,T272HL,ACER74074,Monitores,Sala de Reuniones,Bueno,2023-04-25,420.00,"{""Touch"": ""10 puntos"", ""Altura Ajustable"": ""Sí""}",null
+TEC075,Impresora Código de Barras,SATO,CT4-LX,SATO75075,Impresoras,Almacén,Excelente,2023-07-20,1250.00,"{""Industrial"": ""Sí"", ""Velocidad"": ""10ips""}","Para etiquetado logístico"
+TEC076,Tablet Rugged,Samsung,Galaxy Tab Active4,SAM76076,Tablets,Almacén,Excelente,2023-09-02,550.00,"{""Rugged"": ""MIL-STD-810H"", ""IP68"": ""Sí""}","Para inventario en almacén"
+TEC077,PC Mini Gaming,Minisforum,UM790 Pro,MINI77077,Computadores,Sala de Descanso,Bueno,2023-08-10,850.00,"{""Mini"": ""Sí"", ""GPU"": ""Radeon 780M""}",null
+TEC078,Monitor 43" 4K,Dell,P4323Q,DEL78078,Monitores,Sala de Control,Excelente,2023-07-30,980.00,"{""Tamaño"": ""43 pulgadas"", ""Picture-by-Picture"": ""Sí""}","Para monitoreo múltiple"
+TEC079,Router Business,Cisco,ISR 1100,CIS79079,Redes,Sala de Servidores,Excelente,2023-05-28,1200.00,"{""WAN"": ""Dual"", ""VPN"": ""IPsec, SSL""}",null
+TEC080,Laptop Business Lenovo,Lenovo,ThinkPad X1 Carbon,LEN80080,Computadores,Dirección,Excelente,2023-06-22,2100.00,"{""Peso"": ""1.12kg"", ""Seguridad"": ""dTPM 2.0""}","Para ejecutivos"
+TEC081,Teclado Touchpad,Logitech,K400 Plus,LOGI81081,Periféricos,Sala de Reuniones,Bueno,2023-02-10,40.00,"{""Touchpad"": ""Integrado"", ""Range"": ""10m""}",null
+TEC082,Mouse Bluetooth Microsoft,Microsoft,Surface Mobile Mouse,MSFT82082,Periféricos,Oficia Ventas,Excelente,2023-08-05,50.00,"{""Bluetooth"": ""Sí"", ""Compacto"": ""Sí""}",null
+TEC083,Switch PoE+ 24 Ports,TP-Link,TL-SG2428P,TPL83083,Redes,Sala de Servidores,Excelente,2023-09-15,320.00,"{""PoE+"": ""Sí"", ""Puertos PoE"": ""24""}",null
+TEC084,Monitor 25" Ultrawide,LG,25UM58-P,LG84084,Monitores,Oficina Principal,Bueno,2023-04-08,280.00,"{""Ultrawide"": ""21:9"", ""Split Screen"": ""Sí""}",null
+TEC085,Impresora Fotográfica,Canon,PIXMA PRO-200,CANO85085,Impresoras,Oficina Marketing,Excelente,2023-07-12,750.00,"{""Fotográfica"": ""Sí"", ""Colores"": ""8""}","Para material promocional"
+TEC086,Tablet Windows,Microsoft,Surface Go 3,MSFT86086,Tablets,Oficia Ventas,Bueno,2023-05-05,600.00,"{""Windows 11"": ""Sí"", ""Procesador"": ""Pentium Gold""}",null
+TEC087,PC All-in-One Touch,Lenovo,Yoga AIO 9i,LEN87087,Computadores,Sala de Reuniones,Excelente,2023-08-28,1850.00,"{""Touch"": ""Sí"", ""4K"": ""Sí"", ""Rotación"": ""Sí""}","Para presentaciones interactivas"
+TEC088,Monitor 34" Curvo,Dell,S3422DW,DEL88088,Monitores,Oficina Principal,Bueno,2023-06-14,580.00,"{""Curvatura"": ""1800R"", ""USB-C"": ""Sí""}",null
+TEC089,Access Point High Density,Ruckus,R750,RUCK89089,Redes,Sala de Conferencias,Excelente,2023-09-20,850.00,"{""High Density"": ""Sí"", ""WiFi 6E"": ""Sí""}","Para eventos masivos"
+TEC090,Laptop Asus Zenbook,ASUS,Zenbook 14 OLED,ASUS90090,Computadores,Oficia Marketing,Excelente,2023-07-05,1350.00,"{""OLED"": ""Sí"", ""NumberPad"": ""Sí""}","Para diseño y marketing"
+TEC091,Teclado Retroíluminado RGB,Corsair,K70 RGB MK.2,CORS91091,Periféricos,Sala de Descanso,Excelente,2023-05-30,180.00,"{""RGB"": ""Per-key"", ""Media Controls"": ""Sí""}",null
+TEC092,Mouse Gaming Wireless,Razer,Viper Ultimate,RAZE92092,Periféricos,Sala de Descanso,Bueno,2023-04-15,150.00,"{""Wireless"": ""Dock"", ""Optical Switches"": ""Sí""}",null
+TEC093,Switch 10G SFP+,MikroTik,CRS305-1G-4S+IN,MIKR93093,Redes,Sala de Servidores,Excelente,2023-08-12,200.00,"{""10G SFP+"": ""4 puertos"", ""Layer 3"": ""Sí""}","Para backbone"
+TEC094,Monitor 32" 4K Curvo,Samsung,UR55,SAM94094,Monitores,Oficina Diseño,Bueno,2023-06-25,520.00,"{""Curvatura"": ""1500R"", ""HDR10"": ""Sí""}",null
+TEC095,Impresora Receipt,Star,SM-S230i,STAR95095,Impresoras,Recepción,Bueno,2023-03-12,180.00,"{""Receipt"": ""Sí"", ""Cortador"": ""Automático""}","Para tickets y recibos"
+TEC096,Tablet Android Google,Google,Pixel Tablet,GOOG96096,Tablets,Sala de Espera,Excelente,2023-08-22,500.00,"{""Android"": ""Sí"", ""Dock"": ""Speaker Dock""}","Para entretenimiento"
+TEC097,PC Compact HP,HP,EliteDesk 800 G6,HP97097,Computadores,Oficina Contabilidad,Excelente,2023-05-18,920.00,"{""Compact"": ""1L"", ""vPro"": ""Sí""}",null
+TEC098,Monitor 29" Ultrawide,Philips,298P4,PHIL98098,Monitores,Oficina Principal,Bueno,2023-04-30,380.00,"{""Ultrawide"": ""21:9"", ""Low Blue Mode"": ""Sí""}",null
+TEC099,Router Dual WAN,DrayTek,Vigor2926,DRAY99099,Redes,Sala de Servidores,Excelente,2023-07-28,450.00,"{""Dual WAN"": ""Sí"", ""VPN"": ""IPsec/SSL""}","Para redundancia"
+TEC100,Workstation Mobile,MSI,WE63 8SJ,MSI00100,Computadores,Oficina Diseño,Excelente,2023-09-01,2850.00,"{""Mobile Workstation"": ""Sí"", ""GPU"": ""Quadro P2000""}","Para CAD móvil"

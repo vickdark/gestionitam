@@ -1,0 +1,18 @@
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Habilitar rewrite engine
+RewriteEngine On
+
+# Establecer el directorio base
+RewriteBase /gestionitam/
+
+# Habilitar rewrite engine
+RewriteEngine On
+RewriteBase /gestionitam/
+
+# Si la URL ya tiene "public/", no duplicar
+RewriteRule ^public/(.*)$ public/$1 [L]
+
+# Para todo lo demás, enviar a public/
+RewriteRule ^(.*)$ public/$1 [L]
