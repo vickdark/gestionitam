@@ -1,19 +1,23 @@
 <?php
 // Definir la URL base del proyecto
-define('BASE_URL', '/gestionitam');
+define('BASE_URL', $_ENV['APP_BASE_PATH'] ?? '/gestionitam');
 
 /**
  * Helper para generar URLs relativas al proyecto
  */
 function url($path = '') {
-    return BASE_URL . '/' . ltrim($path, '/');
+    $baseUrl = rtrim(BASE_URL, '/');
+    $path = ltrim($path, '/');
+    return $baseUrl . '/' . $path;
 }
 
 /**
  * Helper para assets (CSS, JS, imágenes)
  */
 function asset($path) {
-    return BASE_URL . '/public/dist/' . ltrim($path, '/');
+    $baseUrl = rtrim(BASE_URL, '/');
+    $path = ltrim($path, '/');
+    return $baseUrl . '/public/dist/' . $path;
 }
 
 /**

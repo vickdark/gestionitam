@@ -73,8 +73,8 @@ class Router
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
         // Remover el prefijo del proyecto si existe
-        $basePath = '/gestionitam';
-        if (strpos($uri, $basePath) === 0) {
+        $basePath = rtrim(BASE_URL, '/');
+        if (!empty($basePath) && strpos($uri, $basePath) === 0) {
             $uri = substr($uri, strlen($basePath));
         }
 
