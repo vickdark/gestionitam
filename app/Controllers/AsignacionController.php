@@ -178,9 +178,17 @@ class AsignacionController extends Controller
             $updateData = [];
 
             if (!empty($data['firma_devolucion_funcionario'])) {
+                if ($this->isPureUser) {
+                    $this->json(['success' => false, 'message' => 'No autorizado: solo el funcionario puede firmar devolución'], 403);
+                    return;
+                }
                 $updateData['firma_devolucion_funcionario'] = $data['firma_devolucion_funcionario'];
             }
             if (!empty($data['firma_devolucion_entrega'])) {
+                if (!$this->isPureUser) {
+                    $this->json(['success' => false, 'message' => 'No autorizado: solo personal de TI puede firmar recepción'], 403);
+                    return;
+                }
                 $updateData['firma_devolucion_entrega'] = $data['firma_devolucion_entrega'];
             }
             if (isset($data['observaciones_devolucion'])) {
@@ -188,9 +196,16 @@ class AsignacionController extends Controller
             }
 
             // Regeneración
-            if (empty($updateData) && !isset($data['regenerar'])) {
-                 $this->json(['success' => false, 'message' => 'Faltan datos de firma.'], 400);
-                 return;
+            if (empty($updateData)) {
+                if (isset($data['regenerar']) && $data['regenerar'] === true) {
+                    if (!$this->isPureUser) {
+                        $this->json(['success' => false, 'message' => 'Solo administradores o técnicos pueden generar el PDF manualmente.'], 403);
+                        return;
+                    }
+                } else {
+                    $this->json(['success' => false, 'message' => 'Faltan datos de firma.'], 400);
+                    return;
+                }
             }
 
             if (!empty($updateData)) {
@@ -307,14 +322,21 @@ class AsignacionController extends Controller
         
         $updateData = [];
         if (!empty($data['firma_funcionario'])) {
+            if ($this->isPureUser) {
+                $this->json(['success' => false, 'message' => 'No autorizado: solo el funcionario puede firmar su campo'], 403);
+                return;
+            }
             $updateData['firma_funcionario'] = $data['firma_funcionario'];
         }
         if (!empty($data['firma_entrega'])) {
+            if (!$this->isPureUser) {
+                $this->json(['success' => false, 'message' => 'No autorizado: solo personal de TI puede firmar entrega'], 403);
+                return;
+            }
             $updateData['firma_entrega'] = $data['firma_entrega'];
         }
 
         if (empty($updateData)) {
-            // Permitir regeneración si se solicita explícitamente y es usuario puro
             if (isset($data['regenerar']) && $data['regenerar'] === true) {
                 if (!$this->isPureUser) {
                     $this->json(['success' => false, 'message' => 'Solo administradores o técnicos pueden generar el PDF manualmente.'], 403);

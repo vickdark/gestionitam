@@ -197,6 +197,7 @@ $specs = json_decode($acta['especificaciones_entrega'], true) ?: $acta['especifi
 
     // Variables globales para depuración
     var pads = {};
+    var isPureUser = <?= isset($isPureUser) && $isPureUser ? 'true' : 'false' ?>;
 
     function initSignaturePads() {
         console.log("Iniciando sistema de firmas...");
@@ -207,7 +208,13 @@ $specs = json_decode($acta['especificaciones_entrega'], true) ?: $acta['especifi
             return;
         }
 
-        ['funcionario', 'entrega'].forEach(role => {
+        var rolesToEnable = isPureUser ? ['entrega'] : ['funcionario'];
+        ['funcionario','entrega'].forEach(role => {
+            const c = document.getElementById(`pad-${role}`);
+            if (c && rolesToEnable.indexOf(role) === -1) { c.style.pointerEvents='none'; c.style.opacity='0.6'; c.title='No autorizado para firmar aquí'; }
+        });
+
+        rolesToEnable.forEach(role => {
             const canvas = document.getElementById(`pad-${role}`);
             if (canvas && !pads[role]) { // Evitar reinicializar si ya existe
                 console.log(`Configurando canvas para: ${role}`);
@@ -279,16 +286,16 @@ $specs = json_decode($acta['especificaciones_entrega'], true) ?: $acta['especifi
         let payload = {};
         let missing = false;
 
-        // Recolectar firmas
-        if (pads['funcionario']) {
-            if (pads['funcionario'].isEmpty()) missing = true;
-            else payload.firma_funcionario = pads['funcionario'].toDataURL();
-        }
-
-        if (pads['entrega']) {
-            if (pads['entrega'].isEmpty()) missing = true;
-            else payload.firma_entrega = pads['entrega'].toDataURL();
-        }
+        // Recolectar firmas (solo rol permitido)
+        var rolesToEnable = (<?= isset($isPureUser) && $isPureUser ? 'true' : 'false' ?>) ? ['entrega'] : ['funcionario'];
+        rolesToEnable.forEach(role => {
+            var pad = pads[role];
+            if (pad) {
+                if (pad.isEmpty()) missing = true;
+                else if (role === 'funcionario') payload.firma_funcionario = pad.toDataURL();
+                else payload.firma_entrega = pad.toDataURL();
+            }
+        });
 
         console.log("Estado de firmas:", { missing, payload });
 

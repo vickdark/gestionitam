@@ -32,6 +32,8 @@ $pageSubtitle = "Administra los activos retirados definitivamente del inventario
 
 <?php ob_start(); ?>
 <script>
+const isPureUser = <?= isset($isPureUser) && $isPureUser ? 'true' : 'false' ?>;
+
 $(document).ready(function() {
     const table = initDataTable("#bajasTable", {
         ajax: { url: "<?= url('api/bajas') ?>" },
@@ -75,6 +77,14 @@ $(document).ready(function() {
                         <button class="btn btn-sm btn-light rounded-circle hover-lift" onclick="viewBajaDetails(${row.id})" title="Ver Detalles">
                             <i class="fas fa-eye text-primary"></i>
                         </button>
+                        ${row.acta_pdf ? 
+                            `<a href="<?= url('') ?>${row.acta_pdf}" target="_blank" class="btn btn-sm btn-light rounded-circle hover-lift" title="Ver Acta PDF">
+                                <i class="fas fa-file-pdf text-danger"></i>
+                            </a>` : 
+                            (isPureUser ? `<a href="<?= url('bajas/firmar') ?>/${row.id}" class="btn btn-sm btn-light rounded-circle hover-lift" title="Firmar Acta">
+                                <i class="fas fa-signature text-success"></i>
+                            </a>` : '')
+                        }
                     `;
                 }
             }
@@ -122,7 +132,7 @@ function viewBajaDetails(id) {
                     </div>
                     <div class="text-center mt-4">
                         <p class="mb-1 fw-bold small text-muted">FIRMA TÉCNICA</p>
-                        <img src="${data.firma_tecnico}" class="img-fluid border rounded bg-white shadow-sm" style="max-height: 120px;">
+                        ${data.firma_tecnico ? `<img src="${data.firma_tecnico}" class="img-fluid border rounded bg-white shadow-sm" style="max-height: 120px;">` : '<p class="text-muted small italic">Pendiente de firma</p>'}
                     </div>
                 </div>
             `,
@@ -165,14 +175,6 @@ function showNewBajaModal() {
                     <label class="form-label small fw-bold">Observaciones</label>
                     <textarea id="b_descripcion" class="form-control" rows="2" placeholder="Detalles adicionales..."></textarea>
                 </div>
-                <div class="mb-0">
-                    <label class="form-label small fw-bold">Firma del Responsable Técnico</label>
-                    <div class="border rounded bg-light position-relative" style="height: 150px;">
-                        <canvas id="pad-baja" style="width: 100%; height: 100%; touch-action: none;"></canvas>
-                        <div class="text-muted small position-absolute top-50 start-50 translate-middle opacity-25" style="pointer-events: none;">Firme aquí</div>
-                    </div>
-                    <button type="button" class="btn btn-sm btn-link text-danger p-0 mt-1" onclick="clearBajaPad()">Limpiar firma</button>
-                </div>
             </div>
         `,
         didOpen: () => {
@@ -194,14 +196,6 @@ function showNewBajaModal() {
                     })
                 }
             });
-
-            // Signature Pad
-            const canvas = document.getElementById('pad-baja');
-            const ratio = Math.max(window.devicePixelRatio || 1, 1);
-            canvas.width = canvas.offsetWidth * ratio;
-            canvas.height = canvas.offsetHeight * ratio;
-            canvas.getContext("2d").scale(ratio, ratio);
-            window.bajaPad = new SignaturePad(canvas, { backgroundColor: 'rgba(0,0,0,0)' });
         },
         showCancelButton: true,
         confirmButtonText: 'Confirmar Baja y Guardar',
@@ -218,15 +212,8 @@ function showNewBajaModal() {
                 return false;
             }
 
-            if (window.bajaPad.isEmpty()) {
-                Swal.showValidationMessage('La firma técnica es obligatoria');
-                return false;
-            }
-
-            const firma_tecnico = window.bajaPad.toDataURL();
-
             return axios.post("<?= url('api/bajas') ?>", { 
-                activo_id, motivo, descripcion, evidencia_url, firma_tecnico 
+                activo_id, motivo, descripcion, evidencia_url
             })
                 .then(res => res.data)
                 .catch(err => {
@@ -235,14 +222,28 @@ function showNewBajaModal() {
         }
     }).then(result => {
         if (result.isConfirmed) {
-            Swal.fire('¡Éxito!', 'El activo ha sido dado de baja correctamente.', 'success');
-            refreshBajasTable();
+            const data = result.value;
+            Swal.fire({
+                title: '¡Éxito!',
+                text: 'El activo ha sido dado de baja. ¿Deseas generar el acta de baja firmada ahora?',
+                icon: 'success',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, generar acta',
+                cancelButtonText: 'Después',
+                confirmButtonColor: '#198754'
+            }).then((r) => {
+                if (r.isConfirmed && isPureUser) {
+                    window.location.href = "<?= url('bajas/firmar') ?>/" + data.id;
+                } else {
+                    refreshBajasTable();
+                }
+            });
         }
     });
 }
 
-function clearBajaPad() {
-    if (window.bajaPad) window.bajaPad.clear();
+function clearActaPad() {
+    if (window.actaPad) window.actaPad.clear();
 }
 </script>
 

@@ -118,11 +118,12 @@
     axios.defaults.headers.common['X-CSRF-TOKEN'] = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     let padF, padR;
+    let isPureUser = <?= isset($isPureUser) && $isPureUser ? 'true' : 'false' ?>;
 
     document.addEventListener("DOMContentLoaded", function() {
-        // Init Pad Funcionario
+        // Init Pad Funcionario (solo usuarios NO-funcionario)
         const c1 = document.getElementById('pad-f');
-        if(c1) {
+        if(c1 && isPureUser) {
             function resizeC1() {
                 const ratio = Math.max(window.devicePixelRatio || 1, 1);
                 c1.width = c1.offsetWidth * ratio;
@@ -134,9 +135,9 @@
             padF = new SignaturePad(c1, { penColor: 'rgb(0, 0, 0)' });
         }
 
-        // Init Pad Responsable
+        // Init Pad Responsable (solo usuarios funcionario)
         const c2 = document.getElementById('pad-r');
-        if(c2) {
+        if(c2 && !isPureUser) {
             function resizeC2() {
                 const ratio = Math.max(window.devicePixelRatio || 1, 1);
                 c2.width = c2.offsetWidth * ratio;
@@ -164,8 +165,8 @@
                 // If pad exists, get data. If not (already signed), don't send anything (handled by controller logic usually, but here we might want to preserve)
                 // Controller updates only if not empty.
                 
-                if(padF && !padF.isEmpty()) data.firma_funcionario = padF.toDataURL();
-                if(padR && !padR.isEmpty()) data.firma_responsable = padR.toDataURL();
+                if(isPureUser && padF && !padF.isEmpty()) data.firma_funcionario = padF.toDataURL();
+                if(!isPureUser && padR && !padR.isEmpty()) data.firma_responsable = padR.toDataURL();
 
                 if(Object.keys(data).length === 0) {
                     Swal.fire('Atención', 'Debe agregar al menos una firma nueva para guardar.', 'warning');

@@ -338,8 +338,20 @@ class MantenimientoController extends Controller
         $data = $this->getJsonBody();
         
         $updateData = [];
-        if (!empty($data['firma_funcionario'])) $updateData['firma_funcionario'] = $data['firma_funcionario'];
-        if (!empty($data['firma_responsable'])) $updateData['firma_responsable'] = $data['firma_responsable'];
+        if (!empty($data['firma_funcionario'])) {
+            if (!$this->isPureUser) {
+                $this->json(['success' => false, 'message' => 'No autorizado: solo personal de TI puede firmar como técnico'], 403);
+                return;
+            }
+            $updateData['firma_funcionario'] = $data['firma_funcionario'];
+        }
+        if (!empty($data['firma_responsable'])) {
+            if ($this->isPureUser) {
+                $this->json(['success' => false, 'message' => 'No autorizado: solo el usuario responsable puede firmar su campo'], 403);
+                return;
+            }
+            $updateData['firma_responsable'] = $data['firma_responsable'];
+        }
 
         // Si no hay nuevas firmas y no es regeneración, error
         if (empty($updateData) && empty($data['regenerar'])) {

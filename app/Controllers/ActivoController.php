@@ -9,6 +9,19 @@ use App\Models\Ubicacion;
 
 class ActivoController extends Controller
 {
+    protected $db;
+    protected $isPureUser = false;
+
+    public function __construct()
+    {
+        $this->db = \App\Core\Database::getInstance()->getConnection();
+        if (isset($_SESSION['user_id'])) {
+            $stmt = $this->db->prepare("SELECT 1 FROM funcionarios WHERE usuario_id = :uid");
+            $stmt->execute(['uid' => $_SESSION['user_id']]);
+            $this->isPureUser = !$stmt->fetch();
+        }
+    }
+
     public static $menu = [
         'label' => 'Inventario IT',
         'icon'  => 'fas fa-microchip',
@@ -228,7 +241,8 @@ class ActivoController extends Controller
 
         $this->view('activos/firmar_hv', [
             'title' => 'Firma Hoja de Vida - ' . $data['codigo_inventario'],
-            'activo' => $data
+            'activo' => $data,
+            'isPureUser' => $this->isPureUser
         ], 'guest');
     }
 
@@ -239,6 +253,10 @@ class ActivoController extends Controller
     {
         $data = $this->getJsonBody();
         
+        if (!$this->isPureUser) {
+            $this->json(['success' => false, 'message' => 'No autorizado: solo personal de TI puede firmar Hoja de Vida'], 403);
+            return;
+        }
         if (empty($data['firma_hoja_vida']) && empty($data['regenerar'])) {
              $this->json(['success' => false, 'message' => 'Firma requerida'], 400);
              return;

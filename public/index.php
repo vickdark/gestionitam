@@ -133,6 +133,8 @@ $router->post('/api/asignaciones/firmar/{id}', [\App\Controllers\AsignacionContr
 $router->get('/bajas', [\App\Controllers\BajaController::class, 'index'], [AuthMiddleware::class, CsrfMiddleware::class]);
 $router->get('/api/bajas', [\App\Controllers\BajaController::class, 'listar'], [AuthMiddleware::class, CsrfMiddleware::class]);
 $router->post('/api/bajas', [\App\Controllers\BajaController::class, 'crear'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->get('/bajas/firmar/{id}', [\App\Controllers\BajaController::class, 'firmar'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->post('/api/bajas/firmar/{id}', [\App\Controllers\BajaController::class, 'guardarFirma'], [AuthMiddleware::class, CsrfMiddleware::class]);
 
 // Módulo de Tickets (Mesa de Ayuda)
 $router->get('/tickets', [\App\Controllers\TicketController::class, 'index'], [AuthMiddleware::class, CsrfMiddleware::class]);

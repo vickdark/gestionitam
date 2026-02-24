@@ -182,6 +182,7 @@
 
     // Variables globales
     var pads = {};
+    var isPureUser = <?= isset($isPureUser) && $isPureUser ? 'true' : 'false' ?>;
 
     function initSignaturePads() {
         if (typeof SignaturePad === 'undefined') {
@@ -190,7 +191,13 @@
             return;
         }
 
-        ['funcionario', 'entrega'].forEach(role => {
+        var rolesToEnable = isPureUser ? ['entrega'] : ['funcionario'];
+        ['funcionario','entrega'].forEach(role => {
+            const canvas = document.getElementById(`pad-${role}`);
+            if (canvas && rolesToEnable.indexOf(role) === -1) { canvas.style.pointerEvents='none'; canvas.style.opacity='0.6'; canvas.title='No autorizado para firmar aquí'; }
+        });
+
+        rolesToEnable.forEach(role => {
             const canvas = document.getElementById(`pad-${role}`);
             if (canvas && !pads[role]) {
                 function resizeCanvas() {
@@ -238,16 +245,16 @@
             payload.regenerar = true;
         } else {
             let missing = false;
-            // Recolectar firmas
-            if (pads['funcionario']) {
-                if (pads['funcionario'].isEmpty()) missing = true;
-                else payload.firma_devolucion_funcionario = pads['funcionario'].toDataURL();
-            }
-
-            if (pads['entrega']) {
-                if (pads['entrega'].isEmpty()) missing = true;
-                else payload.firma_devolucion_entrega = pads['entrega'].toDataURL();
-            }
+            // Recolectar firmas (solo rol permitido)
+            var rolesToEnable = (<?= isset($isPureUser) && $isPureUser ? 'true' : 'false' ?>) ? ['entrega'] : ['funcionario'];
+            rolesToEnable.forEach(role => {
+                var pad = pads[role];
+                if (pad) {
+                    if (pad.isEmpty()) missing = true;
+                    else if (role === 'funcionario') payload.firma_devolucion_funcionario = pad.toDataURL();
+                    else payload.firma_devolucion_entrega = pad.toDataURL();
+                }
+            });
             
             // Observaciones
             const obs = document.getElementById('obs_devolucion');

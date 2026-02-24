@@ -199,10 +199,11 @@ $specs = json_decode($activo['especificaciones'], true) ?: [];
     axios.defaults.headers.common['X-CSRF-TOKEN'] = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     var signaturePad;
+    var isPureUser = <?= isset($isPureUser) && $isPureUser ? 'true' : 'false' ?>;
 
     document.addEventListener("DOMContentLoaded", function() {
         const canvas = document.getElementById('pad-firma');
-        if (canvas) {
+        if (canvas && isPureUser) {
             function resizeCanvas() {
                 const ratio = Math.max(window.devicePixelRatio || 1, 1);
                 canvas.width = canvas.offsetWidth * ratio;
@@ -221,7 +222,8 @@ $specs = json_decode($activo['especificaciones'], true) ?: [];
         const btnSave = document.getElementById('btn-save');
         if(btnSave) {
             btnSave.onclick = function() {
-                if (signaturePad.isEmpty()) {
+                if (!isPureUser) { Swal.fire('No autorizado', 'Solo personal de TI puede validar la Hoja de Vida.', 'warning'); return; }
+                if (!signaturePad || signaturePad.isEmpty()) {
                     Swal.fire('Atención', 'Por favor firme el documento.', 'warning');
                     return;
                 }
